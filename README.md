@@ -16,7 +16,6 @@ String JSON compressor for big payloads and responses. It does not work with bin
 ## Benchmark compared with similar tools
 
 <!-- Begin Benchmark -->
-
 The following comparison was made using public JSON files from various data websites, and running the following npm packages: compressed-json, compress-json, jsonpack, @pomgui/json-compress.
 
 | File                                                                                                                                                        | compressed-json                                                         | compress-json                                                           | jsonpack                                                                | @pomgui/json-compress                                                      |
@@ -26,7 +25,6 @@ The following comparison was made using public JSON files from various data webs
 | [data_50mb.json (50-MB)](https://github.com/antonmedv/json-examples/raw/refs/heads/master/data_50mb.json)<br>52,419,649 bytes<br>gzip: 15,373,343 bytes     | 40,587,053 bytes<br>77.4%<br>gzip: 14,337,418 bytes<br>time: 1,398.98ms | 34,966,751 bytes<br>66.7%<br>gzip: 16,772,444 bytes<br>time: 1,619.03ms | 38,731,942 bytes<br>73.9%<br>gzip: 14,907,618 bytes<br>time: 1,393.54ms | ⭐ 33,530,544 bytes<br>64.0%<br>gzip: 12,668,827 bytes<br>time: 2,714.32ms |
 | [crypto_historical_365days (1-MB)](https://files.jsons.live/crypto_historical_365days/1-level/1-MB/minified.json)<br>1,050,426 bytes<br>gzip: 209,873 bytes | 630,749 bytes<br>60.0%<br>gzip: 201,492 bytes<br>time: 22.77ms          | 532,956 bytes<br>50.7%<br>gzip: 249,746 bytes<br>time: 15.62ms          | 551,645 bytes<br>52.5%<br>gzip: 223,373 bytes<br>time: 22.95ms          | ⭐ 446,502 bytes<br>42.5%<br>gzip: 171,417 bytes<br>time: 32.76ms          |
 | [crypto_historical_365days (10-MB)](https://files.jsons.live/crypto_historical_365days/1-level/10-MB/minified.json)<br>10,230 bytes<br>gzip: 2,212 bytes    | 6,725 bytes<br>65.7%<br>gzip: 2,233 bytes<br>time: 0.34ms               | 5,630 bytes<br>55.0%<br>gzip: 2,590 bytes<br>time: 0.25ms               | 5,671 bytes<br>55.4%<br>gzip: 2,534 bytes<br>time: 0.34ms               | ⭐ 4,627 bytes<br>45.2%<br>gzip: 2,033 bytes<br>time: 0.37ms               |
-
 <!-- End Benchmark -->
 
 Check out the [Benchmark full results](docs/tool_comparison.md).
@@ -51,11 +49,8 @@ const restored = jsonCompress.decompress(compressed);
 ```
 
 <!-- Begin Example#1 -->
-
 ## Compression Example #1
-
 ### Input JSON (310 bytes)
-
 ```json
 {
   "description": "This is example json",
@@ -64,21 +59,27 @@ const restored = jsonCompress.decompress(compressed);
       "id": 100,
       "name": "Dog",
       "desc": "This is desc of dog",
-      "tag": ["animal"]
+      "tag": [
+        "animal"
+      ]
     },
     {
       "id": 101,
       "name": "Cat",
       "desc": "This is desc of cat",
-      "tag": ["animal"]
+      "tag": [
+        "animal"
+      ]
     }
   ],
-  "notes": ["Unique string will be kept as is", "Duplicated string will be combined", "Duplicated string will be combined"]
+  "notes": [
+    "Unique string will be kept as is",
+    "Duplicated string will be combined",
+    "Duplicated string will be combined"
+  ]
 }
 ```
-
 ### Compressed JSON (282 bytes)
-
 ```json
 [
   "$:$Duplicated$string$combined$animal$will$This$example$desc$Unique",
@@ -86,24 +87,40 @@ const restored = jsonCompress.decompress(compressed);
     "description": "§5 is §6 json",
     "entities": {
       "$": 0,
-      "id": [100, 101],
-      "name": ["Dog", "Cat"],
-      "§7": ["§5 is §7 of dog", "§5 is §7 of cat"],
-      "tag": [["§3"], ["§3"]]
+      "id": [
+        100,
+        101
+      ],
+      "name": [
+        "Dog",
+        "Cat"
+      ],
+      "§7": [
+        "§5 is §7 of dog",
+        "§5 is §7 of cat"
+      ],
+      "tag": [
+        [
+          "§3"
+        ],
+        [
+          "§3"
+        ]
+      ]
     },
-    "notes": ["$#", "§8 §1 §4 be kept as is", "$2$§0 §1 §4 be §2"]
+    "notes": [
+      "$#",
+      "§8 §1 §4 be kept as is",
+      "$2$§0 §1 §4 be §2"
+    ]
   }
 ]
 ```
-
 <!-- End Example#1 -->
 
 <!-- Begin Example#2 -->
-
 ## Compression Example #2
-
 ### Input JSON (1926 bytes)
-
 ```json
 {
   "tournaments": [
@@ -286,9 +303,7 @@ const restored = jsonCompress.decompress(compressed);
   ]
 }
 ```
-
 ### Compressed JSON (1231 bytes)
-
 ```json
 [
   "$:@0$sourceMatchWho$sourceMatchId*$winner$loser$points$clubId$numFrames$startedAt$groupPos$wins$details$tableNo$endedAt$players$referee",
@@ -303,14 +318,31 @@ const restored = jsonCompress.decompress(compressed);
         "id": 35,
         "phases": {
           "$": 0,
-          "groupName": ["A", "OITAVAS"],
-          "phase": [1, 3],
-          "§7": [3, 3],
+          "groupName": [
+            "A",
+            "OITAVAS"
+          ],
+          "phase": [
+            1,
+            3
+          ],
+          "§7": [
+            3,
+            3
+          ],
           "matches": [
             {
               "$": 0,
-              "id": [1, 3, 5],
-              "§8": [5, 5, 5],
+              "id": [
+                1,
+                3,
+                5
+              ],
+              "§8": [
+                5,
+                5,
+                5
+              ],
               "§c": [
                 "§3",
                 {
@@ -325,39 +357,115 @@ const restored = jsonCompress.decompress(compressed);
                   }
                 }
               ],
-              "eta": ["$#", "$3$§§0"],
-              "§d": [1, 1, 1],
-              "§7": [3, 3, 3],
-              "§9": ["§§4o7k", "§§2bpw0", "§§6eer4"],
-              "§e": ["§§2b854", "§§5mft4", "§§88eiw"],
+              "eta": [
+                "$#",
+                "$3$§§0"
+              ],
+              "§d": [
+                1,
+                1,
+                1
+              ],
+              "§7": [
+                3,
+                3,
+                3
+              ],
+              "§9": [
+                "§§4o7k",
+                "§§2bpw0",
+                "§§6eer4"
+              ],
+              "§e": [
+                "§§2b854",
+                "§§5mft4",
+                "§§88eiw"
+              ],
               "§f": [
                 {
                   "$": 0,
-                  "pk": [12973, 12972],
-                  "id": [111, 330],
-                  "§b": [3, 0],
-                  "wo": ["§0", "§0"],
-                  "§6": [3, 0]
+                  "pk": [
+                    12973,
+                    12972
+                  ],
+                  "id": [
+                    111,
+                    330
+                  ],
+                  "§b": [
+                    3,
+                    0
+                  ],
+                  "wo": [
+                    "§0",
+                    "§0"
+                  ],
+                  "§6": [
+                    3,
+                    0
+                  ]
                 },
                 {
                   "$": 0,
-                  "pk": [12978, 12979],
-                  "id": [111, 115],
-                  "§b": [1, 3],
-                  "wo": ["§0", "§0"],
-                  "§2": [1, 2],
-                  "§1": ["§4", "§4"],
-                  "§6": [1, 6]
+                  "pk": [
+                    12978,
+                    12979
+                  ],
+                  "id": [
+                    111,
+                    115
+                  ],
+                  "§b": [
+                    1,
+                    3
+                  ],
+                  "wo": [
+                    "§0",
+                    "§0"
+                  ],
+                  "§2": [
+                    1,
+                    2
+                  ],
+                  "§1": [
+                    "§4",
+                    "§4"
+                  ],
+                  "§6": [
+                    1,
+                    6
+                  ]
                 },
                 {
                   "$": 0,
-                  "pk": [12984, 12985],
-                  "id": [111, 330],
-                  "§b": [3, 0],
-                  "wo": ["§0", "§0"],
-                  "§2": [3, 4],
-                  "§1": ["§5", "§4"],
-                  "§6": [3, 0]
+                  "pk": [
+                    12984,
+                    12985
+                  ],
+                  "id": [
+                    111,
+                    330
+                  ],
+                  "§b": [
+                    3,
+                    0
+                  ],
+                  "wo": [
+                    "§0",
+                    "§0"
+                  ],
+                  "§2": [
+                    3,
+                    4
+                  ],
+                  "§1": [
+                    "§5",
+                    "§4"
+                  ],
+                  "§6": [
+                    3,
+                    0
+                  ]
                 }
               ],
               "§g": [
@@ -398,13 +506,34 @@ const restored = jsonCompress.decompress(compressed);
                 "§e": "§§h9xns",
                 "§f": {
                   "$": 0,
-                  "pk": [13123, 13124],
-                  "id": [111, 116],
-                  "§b": [2, 3],
-                  "wo": ["§0", "§0"],
-                  "§2": [5, 23],
-                  "§1": ["§4", "§4"],
-                  "§6": [2, 5]
+                  "pk": [
+                    13123,
+                    13124
+                  ],
+                  "id": [
+                    111,
+                    116
+                  ],
+                  "§b": [
+                    2,
+                    3
+                  ],
+                  "wo": [
+                    "§0",
+                    "§0"
+                  ],
+                  "§2": [
+                    5,
+                    23
+                  ],
+                  "§1": [
+                    "§4",
+                    "§4"
+                  ],
+                  "§6": [
+                    2,
+                    5
+                  ]
                 },
                 "§g": {
                   "pk": "§3",
@@ -420,5 +549,4 @@ const restored = jsonCompress.decompress(compressed);
   }
 ]
 ```
-
 <!-- End Example#2 -->
