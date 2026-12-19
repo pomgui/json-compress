@@ -10,7 +10,8 @@
     "test:cover": "jest --coverage",
     "preversion": "npm run prepare",
     "version": "npm test && ./bin/change_version.sh && git add -A",
-    "postversion": "git push && git push --tags"
+    "postversion": "git push && git push --tags",
+    "prettier": "prettier --write --list-different --cache --cache-strategy metadata"
   },
   "keywords": [
     "json",
@@ -25,6 +26,7 @@
   "devDependencies": {
     "@types/jest": "^29.5.14",
     "jest": "^29.7.0",
+    "prettier": "^3.10.3",
     "ts-jest": "^29.3.1",
     "tsup": "^8.4.0",
     "typescript": "^5.8.3"
