@@ -3,8 +3,23 @@
   "version": "1.0.1",
   "description": "Small footprint json compacter",
   "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "sideEffects": false,
   "scripts": {
-    "prepare": "tsup src/index.ts --format cjs --dts --out-dir dist --clean --sourcemap --minify",
+    "prepare": "tsdown src/index.ts --format cjs,esm --dts --sourcemap --minify --no-fixed-extension -d dist",
     "prepare:debug": "tsc",
     "test": "jest",
     "test:cover": "jest --coverage",
@@ -28,11 +43,13 @@
     "jest": "^29.7.0",
     "prettier": "^3.10.3",
     "ts-jest": "^29.3.1",
-    "tsup": "^8.4.0",
+    "tsdown": "^0.23.11",
     "typescript": "^5.8.3"
   },
   "files": [
     "dist/*.js",
-    "dist/*.d.ts"
+    "dist/*.mjs",
+    "dist/*.d.ts",
+    "dist/*.d.mts"
   ]
 }
