@@ -1,17 +1,9 @@
 import { CompressOptionsType } from '../compress';
-import {
-  A_BOOL,
-  A_NULL,
-  A_NUM,
-  MAP_VALID_TYPES,
-  RADIX,
-  TOKEN_SEP,
-} from '../const';
+import { A_BOOL, A_NULL, A_NUM, MAP_VALID_TYPES, RADIX, TOKEN_SEP } from '../const';
 import { MapValueKey } from '../types';
 import { escapeText, getArrayTypeCh } from './tools';
 
-const ISO_DATE =
-  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?(?:Z|[+-]\d{2}:?\d{2})$/;
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?(?:Z|[+-]\d{2}:?\d{2})$/;
 
 type MapValueType = {
   type: string;
@@ -93,8 +85,7 @@ export class TokenMap {
       .sort((a, b) => b[1].weight! - a[1].weight!)
       .forEach(([key, val]) => {
         const next = i.toString(RADIX);
-        const newWeight =
-          val.count * (next.length + 1) + String(key).length + 1;
+        const newWeight = val.count * (next.length + 1) + String(key).length + 1;
         if (val.weight! > newWeight) {
           val.idx = i++;
           val.idxs = next;
@@ -102,9 +93,7 @@ export class TokenMap {
       });
 
     // Use the date map, only if there are more than one date
-    const dateMin = Math.min(
-      ...Array.from(this._dateMap.values()).map((v) => v.time),
-    );
+    const dateMin = Math.min(...Array.from(this._dateMap.values()).map((v) => v.time));
     for (const [k, v] of this._dateMap.entries()) {
       v.str = (v.time - dateMin).toString(RADIX);
     }

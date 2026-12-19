@@ -26,13 +26,10 @@ export const escapeText = (value: string): string => {
 
 // Using regex, as the performance difference compared to manual search is negligible
 export const unescapeText = (value: string): string => {
-  return value.indexOf('\\') < 0
-    ? value
-    : value.replace(/\\([\\$@#*§])/g, '$1');
+  return value.indexOf('\\') < 0 ? value : value.replace(/\\([\\$@#*§])/g, '$1');
 };
 
-export const getArrayTypeCh = (val: MapValueKey): string =>
-  val === null ? A_NULL : MAP_VALID_TYPES[typeof val]!;
+export const getArrayTypeCh = (val: MapValueKey): string => (val === null ? A_NULL : MAP_VALID_TYPES[typeof val]!);
 
 // export const perfOf = (f: Function, n = 10_000) => {
 //   const start = performance.now();

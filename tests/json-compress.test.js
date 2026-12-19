@@ -47,9 +47,7 @@ describe('@pomgui/json-compress', () => {
       jest.isolateModules(() => {
         jest.doMock('../src/version', () => ({ VERSION: '1.0.0' }));
         const { jsonCompress } = require('../src/index');
-        expect(() => jsonCompress.decompress(compressed)).toThrow(
-          'Invalid compressed version',
-        );
+        expect(() => jsonCompress.decompress(compressed)).toThrow('Invalid compressed version');
       });
     });
   });
@@ -79,10 +77,6 @@ describe('@pomgui/json-compress', () => {
 function save(file, json) {
   const str = JSON.stringify(json);
   fs.writeFileSync(`/tmp/${file}-min.json`, str, 'utf8');
-  fs.writeFileSync(
-    `/tmp/${file}-nrm.json`,
-    JSON.stringify(json, null, 2),
-    'utf8',
-  );
+  fs.writeFileSync(`/tmp/${file}-nrm.json`, JSON.stringify(json, null, 2), 'utf8');
   return str.length;
 }

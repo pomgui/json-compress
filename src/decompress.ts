@@ -20,11 +20,9 @@ const VERSION_RE = new RegExp(`^\\$\\$?${PROTOCOL_VERSION}(:.+)?$`);
 
 export function decompress(value: any): any {
   // If it's not an compressed object, returns it "as is"
-  if (!value || !Array.isArray(value) || !String(value[0]).startsWith('$'))
-    return value;
+  if (!value || !Array.isArray(value) || !String(value[0]).startsWith('$')) return value;
 
-  if (!VERSION_RE.test(value[0]))
-    throw new Error(`@pomgui/json-compress: Invalid compressed version!`);
+  if (!VERSION_RE.test(value[0])) throw new Error(`@pomgui/json-compress: Invalid compressed version!`);
 
   // A map exists only if the first element is "$:xxxxx", otherwise there's no map
   let map: MapValueKey[] = [];
@@ -57,10 +55,7 @@ export function decompress(value: any): any {
         return result;
       } else {
         return Object.entries(value).reduce(
-          (result, [key, val]) => (
-            (result[getKey(key) as string] = dodecompress(val)),
-            result
-          ),
+          (result, [key, val]) => ((result[getKey(key) as string] = dodecompress(val)), result),
           {} as any,
         );
       }
@@ -78,18 +73,10 @@ export function decompress(value: any): any {
   function getKey(key: string): MapValueKey {
     if (TOKEN_SEP.test(key))
       return key.replace(TOKEN_LIKE_G, (g) =>
-        TOKEN_DEF.test(g)
-          ? (map[parseInt(g.substring(1), RADIX)] as string)
-          : g,
+        TOKEN_DEF.test(g) ? (map[parseInt(g.substring(1), RADIX)] as string) : g,
       );
-    else if (key[0] == '§' && key[1] == '§')
-      return new Date(
-        dateMin + parseInt(key.substring(2), RADIX),
-      ).toISOString();
-    else
-      return key[0] == '§'
-        ? map[parseInt(key.substring(1), RADIX)]
-        : unescapeText(key);
+    else if (key[0] == '§' && key[1] == '§') return new Date(dateMin + parseInt(key.substring(2), RADIX)).toISOString();
+    else return key[0] == '§' ? map[parseInt(key.substring(1), RADIX)] : unescapeText(key);
   }
 }
 
@@ -107,9 +94,7 @@ const expandAllArrays = (value: any): any => {
   }
 };
 
-const ARR_SHRINK_RE = new RegExp(
-  `^\\${A_PREFIX}(\\d+)([${A_STR + A_NUM + A_BOOL + A_NULL}])(.*)$`,
-);
+const ARR_SHRINK_RE = new RegExp(`^\\${A_PREFIX}(\\d+)([${A_STR + A_NUM + A_BOOL + A_NULL}])(.*)$`);
 const expandOneArray = <T = any>(arr: T[]): T[] => {
   const result: T[] = [];
   for (let i = 1; i < arr.length; i++) {

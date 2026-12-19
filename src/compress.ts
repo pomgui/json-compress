@@ -18,10 +18,7 @@ import { MapValueKey } from './types';
 
 export type CompressOptionsType = { insideStrings: true; shrinkArrays: true };
 
-export function compress(
-  value: any,
-  opts: CompressOptionsType = { insideStrings: true, shrinkArrays: true },
-): any {
+export function compress(value: any, opts: CompressOptionsType = { insideStrings: true, shrinkArrays: true }): any {
   const map = new TokenMap(opts);
   const pivot = getpivot(value, map);
   map.finish();
@@ -78,19 +75,12 @@ export function compress(
       const d = map.getDateToken(value);
       if (d !== undefined) return '§§' + d;
     } // there's no else
-    if (
-      type == 'boolean' ||
-      type == 'null' ||
-      type == 'number' ||
-      (type == 'string' && !opts.insideStrings)
-    ) {
+    if (type == 'boolean' || type == 'null' || type == 'number' || (type == 'string' && !opts.insideStrings)) {
       const token = map.getToken(value);
       if (token !== value) return token;
     } else if (type === 'string' && opts.insideStrings) {
       if (TOKEN_SEP.test(value)) {
-        const newval = value.replace(TOKEN_LIKE_G, (g: string) =>
-          map.getToken(g),
-        );
+        const newval = value.replace(TOKEN_LIKE_G, (g: string) => map.getToken(g));
         return newval;
       } else {
         return map.getToken(value);
@@ -102,12 +92,7 @@ export function compress(
 
 const getpivot = (value: any, map: TokenMap): any => {
   if (Array.isArray(value)) {
-    if (
-      value.length > 1 &&
-      typeof value[0] === 'object' &&
-      value[0] !== null &&
-      !Array.isArray(value[0])
-    ) {
+    if (value.length > 1 && typeof value[0] === 'object' && value[0] !== null && !Array.isArray(value[0])) {
       const result: Record<string, any[]> = { [PIVOT_KEY]: 0 as any };
       // map.addKeyValue(PIVOT_KEY, result[PIVOT_KEY]);
       const keys = Object.keys(value[0]);
@@ -184,8 +169,7 @@ const shrinkOneArray = <T extends MapValueKey>(arr: T[]): T[] => {
       // otherwise it does not worth it
       const currLen = String(curr).length;
       const currNormalLen = count * (currLen + (type == A_STR ? 3 : 1));
-      const currPackedLen =
-        6 + (type == A_BOOL ? 1 : type == A_NULL ? 0 : currLen);
+      const currPackedLen = 6 + (type == A_BOOL ? 1 : type == A_NULL ? 0 : currLen);
       if (currNormalLen >= currPackedLen) {
         let newval: MapValueKey = curr;
         if (type == A_NUM) newval = (curr as number).toString(RADIX);
