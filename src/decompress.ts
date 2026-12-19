@@ -73,7 +73,7 @@ export function decompress(value: any): any {
   function getKey(key: string): MapValueKey {
     if (TOKEN_SEP.test(key))
       return key.replace(TOKEN_LIKE_G, (g) =>
-        TOKEN_DEF.test(g) ? (map[parseInt(g.substring(1), RADIX)] as string) : g,
+        TOKEN_DEF.test(g) ? (map[parseInt(g.substring(1), RADIX)] as string) : unescapeText(g),
       );
     else if (key[0] == '§' && key[1] == '§') return new Date(dateMin + parseInt(key.substring(2), RADIX)).toISOString();
     else return key[0] == '§' ? map[parseInt(key.substring(1), RADIX)] : unescapeText(key);

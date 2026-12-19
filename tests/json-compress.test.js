@@ -67,6 +67,25 @@ describe('@pomgui/json-compress', () => {
     expect(data).toStrictEqual(decompressed);
   });
 
+  describe.each([
+    { insideStrings: false, shrinkArrays: false },
+    { insideStrings: false, shrinkArrays: true },
+    { insideStrings: true, shrinkArrays: false },
+    { insideStrings: true, shrinkArrays: true },
+  ])('Backslash escape: %s', (opts) => {
+    test.each([
+      { name: 'value without separator', data: { value: 'a\\b' } },
+      { name: 'value with separator', data: { value: 'C:\\dir file' } },
+      { name: 'value with escaped control char', data: { value: 'price \\$10' } },
+      { name: 'value ending with backslash', data: { value: 'end with \\' } },
+      { name: 'key with separator', data: { 'a\\b c': 1 } },
+      { name: 'repeated values', data: { list: ['x\\y z', 'x\\y z', 'x\\y z', 'x\\y z'] } },
+    ])('$name', ({ data }) => {
+      const compressed = jsonCompress.compress(data, opts);
+      expect(jsonCompress.decompress(compressed)).toStrictEqual(data);
+    });
+  });
+
   test.skip('test', async () => {
     const data = testData.find((t) => t.name == 'players/id/tournaments').in;
     const compressed = jsonCompress.compress(data);
